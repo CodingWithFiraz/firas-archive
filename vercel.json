@@ -1,11 +1,16 @@
 {
   "functions": {
-    "api/**/*.php": {
+    "api/index.php": {
       "runtime": "vercel-php@0.7.3"
+    },
+    "api/proxy.php": {
+      "runtime": "vercel-php@0.7.3",
+      "includeFiles": "{tugas_1,tugas_2,tugas_3,tugas_4,tugas_5,tugas_6,tugas_7}/**"
     }
   },
   "rewrites": [
     { "source": "/", "destination": "/api/index.php" },
-    { "source": "/(.*\\.php)", "destination": "/api/$1" }
+    { "source": "/(tugas_[0-9]+)/(.*\\.php)", "destination": "/api/proxy.php?dir=$1&file=$2" },
+    { "source": "/(tugas_[0-9]+)/?", "destination": "/api/proxy.php?dir=$1&file=index.php" }
   ]
 }

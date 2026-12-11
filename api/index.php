@@ -126,7 +126,7 @@ $exhibitions = [
 
 $projectRoot = dirname(__DIR__);
 $requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$assetBase = preg_match('#/api(/index\.php)?$#', $requestPath) ? '../' : '';
+$assetBase = preg_match('#/api(/|/index\.php)?$#', $requestPath) ? '../' : '';
 
 foreach ($exhibitions as &$item) {
     $fullPath = $projectRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $item['target']);
