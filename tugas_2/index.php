@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -26,7 +26,7 @@
 <body class="bg-[#F3EFE6] wall-texture min-h-screen flex flex-col items-center justify-center p-4 md:p-8 relative selection:bg-[#8C6A3F] selection:text-[#F3EFE6]">
 
     <!-- Tombol Back Pojok Kiri Atas (Terhubung ke Halaman Galeri Utama) -->
-    <a id="museum-back-btn" href="../index.php"
+    <a id="museum-back-btn" href="../api/index.php"
        class="fixed top-4 left-4 z-[99999] inline-flex items-center gap-2 bg-[#191816] text-[#F3EFE6] border border-[#8C6A3F] px-4 py-2 text-[11px] uppercase tracking-[0.18em] font-medium hover:bg-[#8C6A3F] hover:text-[#191816] transition-colors duration-200 shadow-sm">
         <span>←</span>
         <span>Back to Gallery</span>

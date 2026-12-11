@@ -56,7 +56,7 @@ button.p { background: var(--accent); border-color: var(--accent); color: #fff; 
 </style>
 </head>
 <body>
-<a id="museum-back-btn" href="../index.php" style="position: fixed !important; top: 16px !important; left: 16px !important; z-index: 99999 !important; background: #191816 !important; color: #F3EFE6 !important; border: 1px solid #8C6A3F !important; padding: 8px 14px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; letter-spacing: 0.08em !important; text-decoration: none !important; line-height: 1 !important; border-radius: 2px !important; display: inline-block !important;">← Gallery</a>
+<a id="museum-back-btn" href="../api/index.php" style="position: fixed !important; top: 16px !important; left: 16px !important; z-index: 99999 !important; background: #191816 !important; color: #F3EFE6 !important; border: 1px solid #8C6A3F !important; padding: 8px 14px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; letter-spacing: 0.08em !important; text-decoration: none !important; line-height: 1 !important; border-radius: 2px !important; display: inline-block !important;">← Gallery</a>
 <div class="wrap">
   <h1>Catur</h1>
   <div class="bar">

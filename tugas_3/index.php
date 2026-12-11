@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen p-6">
-<a id="museum-back-btn" href="../index.php" style="position: fixed !important; top: 16px !important; left: 16px !important; z-index: 99999 !important; background: #191816 !important; color: #F3EFE6 !important; border: 1px solid #8C6A3F !important; padding: 8px 14px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; letter-spacing: 0.08em !important; text-decoration: none !important; line-height: 1 !important; border-radius: 2px !important; display: inline-block !important;">← Gallery</a>
+<a id="museum-back-btn" href="../api/index.php" style="position: fixed !important; top: 16px !important; left: 16px !important; z-index: 99999 !important; background: #191816 !important; color: #F3EFE6 !important; border: 1px solid #8C6A3F !important; padding: 8px 14px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; letter-spacing: 0.08em !important; text-decoration: none !important; line-height: 1 !important; border-radius: 2px !important; display: inline-block !important;">← Gallery</a>
     <div class="max-w-3xl mx-auto">
         <h1 class="text-3xl font-bold mb-2 text-indigo-400">AI Network & Server Scanner</h1>
         <p class="text-slate-400 mb-6">Praktikum Jaringan Cerdas Multimedia: Deteksi Jaringan & Hardware Server Target via PHP.</p>

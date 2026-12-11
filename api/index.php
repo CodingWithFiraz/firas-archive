@@ -124,16 +124,24 @@ $exhibitions = [
     ],
 ];
 
+$projectRoot = dirname(__DIR__);
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$assetBase = preg_match('#/api(/index\.php)?$#', $requestPath) ? '../' : '';
+
 foreach ($exhibitions as &$item) {
-    $fullPath = __DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $item['target']);
+    $fullPath = $projectRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $item['target']);
     $item['available'] = is_file($fullPath);
+    $item['target'] = $assetBase . $item['target'];
+    $item['thumb'] = $assetBase . $item['thumb'];
+    $item['bg'] = $assetBase . $item['bg'];
 }
 unset($item);
 
-$portraitFile = __DIR__ . '/../assets/firas-portrait.jpg';
-$portraitPath = file_exists($portraitFile)
-    ? '/assets/firas-portrait.jpg'
-    : 'data:image/svg+xml;...';
+$portraitFallback = $assetBase . 'assets/thumbnails/curator-portrait.svg';
+$portraitFile = $projectRoot . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'firas-portrait.jpg';
+$portraitPath = is_file($portraitFile)
+    ? ($assetBase . 'assets/firas-portrait.jpg')
+    : $portraitFallback;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -647,7 +655,7 @@ $portraitPath = file_exists($portraitFile)
             position: relative;
             min-height: 440px;
             background-color: var(--obsidian);
-            background-image: url('assets/thumbnails/footer-landscape.svg');
+            background-image: url('<?= htmlspecialchars($assetBase, ENT_QUOTES, 'UTF-8') ?>assets/thumbnails/footer-landscape.svg');
             background-size: cover;
             background-position: center;
             color: var(--canvas);
@@ -925,7 +933,7 @@ $portraitPath = file_exists($portraitFile)
                     <div class="about-portrait-frame">
                         <img src="<?= htmlspecialchars($portraitPath, ENT_QUOTES, 'UTF-8') ?>"
                          alt="Portrait of Firas Fadly Albar"
-                        onerror="this.onerror=null;this.src='/assets/firas-portrait.jpg';">
+                        onerror="this.onerror=null;this.src='<?= htmlspecialchars($portraitFallback, ENT_QUOTES, 'UTF-8') ?>';">
                     </div>
                     <div>
                         <h2 class="about-heading">Firas Fadly Albar</h2>
