@@ -125,22 +125,24 @@ $exhibitions = [
 ];
 
 $projectRoot = dirname(__DIR__);
-$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$assetBase = preg_match('#/api(/|/index\.php)?$#', $requestPath) ? '../' : '';
+$apiRoot = __DIR__;
 
 foreach ($exhibitions as &$item) {
-    $fullPath = $projectRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $item['target']);
-    $item['available'] = is_file($fullPath);
-    $item['target'] = $assetBase . $item['target'];
-    $item['thumb'] = $assetBase . $item['thumb'];
-    $item['bg'] = $assetBase . $item['bg'];
+    $relativeTarget = str_replace('/', DIRECTORY_SEPARATOR, $item['target']);
+    $inRoot = is_file($projectRoot . DIRECTORY_SEPARATOR . $relativeTarget);
+    $inApi  = is_file($apiRoot . DIRECTORY_SEPARATOR . $relativeTarget);
+
+    $item['available'] = $inRoot || $inApi;
+    $item['target'] = '/' . ltrim($item['target'], '/');
+    $item['thumb']  = '/' . ltrim($item['thumb'], '/');
+    $item['bg']     = '/' . ltrim($item['bg'], '/');
 }
 unset($item);
 
-$portraitFallback = $assetBase . 'assets/thumbnails/curator-portrait.svg';
+$portraitFallback = '/assets/thumbnails/curator-portrait.svg';
 $portraitFile = $projectRoot . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'firas-portrait.jpg';
 $portraitPath = is_file($portraitFile)
-    ? ($assetBase . 'assets/firas-portrait.jpg')
+    ? '/assets/firas-portrait.jpg'
     : $portraitFallback;
 ?>
 <!DOCTYPE html>
@@ -652,17 +654,17 @@ $portraitPath = is_file($portraitFile)
 
         /* 5. Wide Scenic Painting Footer */
         .scenic-footer {
-            position: relative;
-            min-height: 440px;
-            background-color: var(--obsidian);
-            background-image: url('<?= htmlspecialchars($assetBase, ENT_QUOTES, 'UTF-8') ?>assets/thumbnails/footer-landscape.svg');
-            background-size: cover;
-            background-position: center;
-            color: var(--canvas);
-            display: flex;
-            align-items: flex-end;
-            border-top: 1px solid var(--bronze);
-        }
+    position: relative;
+    min-height: 440px;
+    background-color: var(--obsidian);
+    background-image: url('/assets/thumbnails/footer-landscape.svg');
+    background-size: cover;
+    background-position: center;
+    color: var(--canvas);
+    display: flex;
+    align-items: flex-end;
+    border-top: 1px solid var(--bronze);
+}
 
         .scenic-footer::before {
             content: '';
