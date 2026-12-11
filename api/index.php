@@ -924,8 +924,8 @@ if (!is_file(__DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATO
                 <div class="about-grid">
                     <div class="about-portrait-frame">
                         <img src="<?= htmlspecialchars($portraitPath, ENT_QUOTES, 'UTF-8') ?>"
-                             alt="Portrait of Firas Fadly Albar"
-                             onerror="this.onerror=null;this.src='assets/thumbnails/curator-portrait.svg';">
+                         alt="Portrait of Firas Fadly Albar"
+                        onerror="this.onerror=null;this.src='/assets/firas-portrait.jpg';">
                     </div>
                     <div>
                         <h2 class="about-heading">Firas Fadly Albar</h2>
