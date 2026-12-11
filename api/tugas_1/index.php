@@ -1,5 +1,5 @@
 ﻿<?php
-include __DIR__ . '/../api/koneksi.php';
+require_once __DIR__ . '/../koneksi.php';
 
 $message = "";
 
