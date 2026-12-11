@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Kurator — Sjarif Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #141414;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#141414] antialiased flex flex-col">
+
+  <!-- Top Editorial Header -->
+  <header class="w-full border-b border-neutral-200 bg-white sticky top-0 z-20">
+    <div class="px-6 md:px-10 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <a href="#" class="text-sm font-medium tracking-tight text-[#141414]">
+          Sjarif Archive
+        </a>
+        <span class="hidden sm:inline-block h-4 w-[1px] bg-neutral-200"></span>
+        <span class="hidden sm:inline-block text-[10px] tracking-[0.2em] uppercase text-neutral-400">
+          Sistem Manajemen Arsip
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-xs text-neutral-500 hover:text-[#141414] transition-colors">
+          Lihat Landing Page ↗
+        </a>
+        <span class="h-4 w-[1px] bg-neutral-200"></span>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-[#141414]">Admin Kurator</span>
+          <a href="login.html" class="text-[10px] tracking-[0.15em] uppercase px-3 py-1.5 border border-neutral-300 hover:border-[#141414] transition-colors">
+            Keluar
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout Wrapper -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+    
+    <!-- Left Sidebar Navigation (Catalog Index Style) -->
+    <aside class="w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-neutral-200 bg-[#FAFAFA] p-6 lg:p-8 flex flex-col justify-between">
+      <div class="space-y-8">
+        <div>
+          <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-4">
+            BAGIAN LANDING PAGE
+          </p>
+          <nav class="space-y-1">
+            <a href="#koleksi-karya" class="flex items-center justify-between py-2.5 px-3 bg-[#141414] text-white text-xs font-medium">
+              <span>01. Koleksi Karya</span>
+              <span class="text-[10px] text-neutral-400">05</span>
+            </a>
+            <a href="#linimasa" class="flex items-center justify-between py-2.5 px-3 text-neutral-600 hover:text-[#141414] hover:bg-neutral-100 text-xs transition-colors">
+              <span>02. Linimasa Perjalanan</span>
+              <span class="text-[10px] text-neutral-400">04</span>
+            </a>
+            <a href="#artikel-kurasi" class="flex items-center justify-between py-2.5 px-3 text-neutral-600 hover:text-[#141414] hover:bg-neutral-100 text-xs transition-colors">
+              <span>03. Karya, Ingatan & Arsip</span>
+              <span class="text-[10px] text-neutral-400">03</span>
+            </a>
+            <a href="#form-editor" class="flex items-center justify-between py-2.5 px-3 text-neutral-600 hover:text-[#141414] hover:bg-neutral-100 text-xs transition-colors">
+              <span>04. Editor Konten Baru</span>
+              <span class="text-[10px] text-neutral-400">+</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="pt-6 border-t border-neutral-200">
+          <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-3">
+            HALAMAN PUBLIK
+          </p>
+          <ul class="space-y-2 text-xs text-neutral-500">
+            <li><a href="#" class="hover:text-[#141414]">Hero & Kutipan Utama</a></li>
+            <li><a href="#" class="hover:text-[#141414]">Biografi Singkat</a></li>
+            <li><a href="#" class="hover:text-[#141414]">Footer & Metadata</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hidden lg:block pt-8 border-t border-neutral-200">
+        <p class="text-[10px] tracking-[0.18em] uppercase text-neutral-400">
+          STATUS PUBLIKASI
+        </p>
+        <p class="text-xs text-neutral-600 mt-1">
+          Semua perubahan tersinkronisasi dengan halaman utama.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6 md:p-10 lg:p-12 max-w-6xl">
+      
+      <!-- Page Heading & Primary Action -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-neutral-200">
+        <div>
+          <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-2">
+            DASBOR KURATORIAL
+          </p>
+          <h1 class="font-display text-2xl md:text-3xl font-light tracking-tight text-[#141414]">
+            Manajemen Konten Sjarif Archive
+          </h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#form-editor" class="px-5 py-3 bg-[#141414] text-white text-xs tracking-[0.15em] uppercase font-medium hover:bg-neutral-800 transition-colors">
+            + Tambah Entri Arsip
+          </a>
+        </div>
+      </div>
+
+      <!-- Architectural Stats Strip -->
+      <section class="grid grid-cols-2 md:grid-cols-4 border-b border-neutral-200">
+        <div class="py-6 pr-6 border-r border-neutral-200">
+          <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400">TOTAL LUKISAN</p>
+          <p class="font-display text-2xl font-light text-[#141414] mt-2">05 Karya</p>
+        </div>
+        <div class="py-6 px-6 md:border-r border-neutral-200">
+          <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400">TITIK LINIMASA</p>
+          <p class="font-display text-2xl font-light text-[#141414] mt-2">1811 — 1880</p>
+        </div>
+        <div class="py-6 pr-6 md:px-6 border-t md:border-t-0 border-r border-neutral-200">
+          <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400">ESAI & DOKUMEN</p>
+          <p class="font-display text-2xl font-light text-[#141414] mt-2">03 Artikel</p>
+        </div>
+        <div class="py-6 pl-6 border-t md:border-t-0">
+          <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400">STATUS HALAMAN</p>
+          <p class="font-display text-2xl font-light text-[#141414] mt-2">Terpublikasi</p>
+        </div>
+      </section>
+
+      <!-- SECTION 1: CRUD KOLEKSI KARYA LUKISAN -->
+      <section id="koleksi-karya" class="pt-12">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400">
+              01 / GALERI UTAMA
+            </p>
+            <h2 class="font-display text-xl font-normal tracking-tight text-[#141414] mt-1">
+              Menjelajahi Jejak di Atas Kanvas
+            </h2>
+          </div>
+
+          <!-- Filter & Search -->
+          <div class="flex items-center gap-3">
+            <input 
+              type="text" 
+              placeholder="Cari judul karya..." 
+              class="px-3.5 py-2 text-xs border border-neutral-300 focus:outline-none focus:border-[#141414] w-48 sm:w-56"
+            />
+            <select class="px-3 py-2 text-xs border border-neutral-300 bg-white focus:outline-none focus:border-[#141414]">
+              <option>Semua Periode</option>
+              <option>Periode Eropa</option>
+              <option>Periode Hindia Belanda</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Editorial Table (Inspired by Linimasa Perjalanan) -->
+        <div class="overflow-x-auto border-t border-neutral-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-neutral-200 text-[10px] tracking-[0.2em] uppercase text-neutral-400">
+                <th class="py-4 pr-4 font-normal">Pratinjau</th>
+                <th class="py-4 px-4 font-normal">Tahun</th>
+                <th class="py-4 px-4 font-normal">Judul Karya & Deskripsi</th>
+                <th class="py-4 px-4 font-normal">Posisi Grid</th>
+                <th class="py-4 pl-4 text-right font-normal">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 text-xs">
+              <!-- Row 1 -->
+              <tr class="hover:bg-[#FAFAFA] transition-colors">
+                <td class="py-4 pr-4">
+                  <div class="w-16 h-12 bg-neutral-200 border border-neutral-300 flex items-center justify-center text-[9px] text-neutral-500">
+                    IMG 01
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-medium text-[#141414] whitespace-nowrap">
+                  1857
+                </td>
+                <td class="py-4 px-4 max-w-md">
+                  <p class="font-medium text-[#141414]">Penangkapan Pangeran Diponegoro</p>
+                  <p class="text-neutral-500 mt-0.5 line-clamp-1">
+                    Cat minyak di atas kanvas — Koleksi Istana Kepresidenan Yogyakarta.
+                  </p>
+                </td>
+                <td class="py-4 px-4 text-neutral-500 whitespace-nowrap">
+                  Sorotan Utama (Hero & Grid 1)
+                </td>
+                <td class="py-4 pl-4 text-right whitespace-nowrap space-x-3">
+                  <a href="#form-editor" class="text-[#141414] underline underline-offset-4 hover:text-neutral-500">Sunting</a>
+                  <button type="button" class="text-neutral-400 hover:text-red-600 transition-colors">Hapus</button>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr class="hover:bg-[#FAFAFA] transition-colors">
+                <td class="py-4 pr-4">
+                  <div class="w-16 h-12 bg-neutral-200 border border-neutral-300 flex items-center justify-center text-[9px] text-neutral-500">
+                    IMG 02
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-medium text-[#141414] whitespace-nowrap">
+                  1846
+                </td>
+                <td class="py-4 px-4 max-w-md">
+                  <p class="font-medium text-[#141414]">Perburuan Singa (Lion Hunt)</p>
+                  <p class="text-neutral-500 mt-0.5 line-clamp-1">
+                    Eksplorasi romantisisme dramatis dan dinamika gerak satwa liar.
+                  </p>
+                </td>
+                <td class="py-4 px-4 text-neutral-500 whitespace-nowrap">
+                  Grid 2 (Kanan Atas)
+                </td>
+                <td class="py-4 pl-4 text-right whitespace-nowrap space-x-3">
+                  <a href="#form-editor" class="text-[#141414] underline underline-offset-4 hover:text-neutral-500">Sunting</a>
+                  <button type="button" class="text-neutral-400 hover:text-red-600 transition-colors">Hapus</button>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr class="hover:bg-[#FAFAFA] transition-colors">
+                <td class="py-4 pr-4">
+                  <div class="w-16 h-12 bg-neutral-200 border border-neutral-300 flex items-center justify-center text-[9px] text-neutral-500">
+                    IMG 03
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-medium text-[#141414] whitespace-nowrap">
+                  1851
+                </td>
+                <td class="py-4 px-4 max-w-md">
+                  <p class="font-medium text-[#141414]">Kapal Dilanda Badai</p>
+                  <p class="text-neutral-500 mt-0.5 line-clamp-1">
+                    Representasi pergulatan manusia menghadapi kekuatan alam laut.
+                  </p>
+                </td>
+                <td class="py-4 px-4 text-neutral-500 whitespace-nowrap">
+                  Grid 3 (Bawah Kiri)
+                </td>
+                <td class="py-4 pl-4 text-right whitespace-nowrap space-x-3">
+                  <a href="#form-editor" class="text-[#141414] underline underline-offset-4 hover:text-neutral-500">Sunting</a>
+                  <button type="button" class="text-neutral-400 hover:text-red-600 transition-colors">Hapus</button>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr class="hover:bg-[#FAFAFA] transition-colors">
+                <td class="py-4 pr-4">
+                  <div class="w-16 h-12 bg-neutral-200 border border-neutral-300 flex items-center justify-center text-[9px] text-neutral-500">
+                    IMG 04
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-medium text-[#141414] whitespace-nowrap">
+                  1870
+                </td>
+                <td class="py-4 px-4 max-w-md">
+                  <p class="font-medium text-[#141414]">Banjir di Jawa</p>
+                  <p class="text-neutral-500 mt-0.5 line-clamp-1">
+                    Empati kemanusiaan terhadap bencana alam di tanah kelahiran.
+                  </p>
+                </td>
+                <td class="py-4 px-4 text-neutral-500 whitespace-nowrap">
+                  Grid 4 (Bawah Kanan)
+                </td>
+                <td class="py-4 pl-4 text-right whitespace-nowrap space-x-3">
+                  <a href="#form-editor" class="text-[#141414] underline underline-offset-4 hover:text-neutral-500">Sunting</a>
+                  <button type="button" class="text-neutral-400 hover:text-red-600 transition-colors">Hapus</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CRUD LINIMASA PERJALANAN -->
+      <section id="linimasa" class="pt-14">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400">
+              02 / KRONOLOGI BIOGRAFI
+            </p>
+            <h2 class="font-display text-xl font-normal tracking-tight text-[#141414] mt-1">
+              Linimasa Perjalanan
+            </h2>
+          </div>
+          <a href="#form-editor" class="text-xs text-[#141414] underline underline-offset-4">
+            + Tambah Tahun
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 divide-y divide-neutral-200">
+          <!-- Timeline Item 1 -->
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FAFAFA] px-2 transition-colors">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 flex-1">
+              <div class="sm:col-span-3 text-xs font-medium text-[#141414]">
+                1811 — 1829
+              </div>
+              <div class="sm:col-span-9">
+                <p class="text-xs font-medium text-[#141414]">Masa Awal di Semarang & Bogor</p>
+                <p class="text-xs text-neutral-500 mt-0.5">Bakat menggambar ditemukan oleh pelukis Belgia A.A.J. Payen.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-xs shrink-0">
+              <a href="#form-editor" class="text-[#141414] underline underline-offset-4">Sunting</a>
+              <button type="button" class="text-neutral-400 hover:text-red-600">Hapus</button>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FAFAFA] px-2 transition-colors">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 flex-1">
+              <div class="sm:col-span-3 text-xs font-medium text-[#141414]">
+                1829 — 1851
+              </div>
+              <div class="sm:col-span-9">
+                <p class="text-xs font-medium text-[#141414]">Studi & Karir Istana di Eropa</p>
+                <p class="text-xs text-neutral-500 mt-0.5">Menetap di Den Haag, Dresden, dan Paris; meraih pengakuan bangsawan Eropa.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-xs shrink-0">
+              <a href="#form-editor" class="text-[#141414] underline underline-offset-4">Sunting</a>
+              <button type="button" class="text-neutral-400 hover:text-red-600">Hapus</button>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FAFAFA] px-2 transition-colors">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 flex-1">
+              <div class="sm:col-span-3 text-xs font-medium text-[#141414]">
+                1851 — 1880
+              </div>
+              <div class="sm:col-span-9">
+                <p class="text-xs font-medium text-[#141414]">Kembali ke Nusantara & Akhir Hayat</p>
+                <p class="text-xs text-neutral-500 mt-0.5">Melukis mahakarya historis di Batavia dan wafat di Bogor pada 23 April 1880.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-xs shrink-0">
+              <a href="#form-editor" class="text-[#141414] underline underline-offset-4">Sunting</a>
+              <button type="button" class="text-neutral-400 hover:text-red-600">Hapus</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FORM CREATE / UPDATE ARSIP (UI ONLY) -->
+      <section id="form-editor" class="pt-14 pb-10">
+        <div class="border border-neutral-200 bg-[#FAFAFA] p-6 md:p-10">
+          <div class="pb-6 mb-8 border-b border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] tracking-[0.2em] uppercase text-neutral-400">
+                03 / FORMULIR KURASI (CREATE & UPDATE)
+              </p>
+              <h2 class="font-display text-xl font-normal tracking-tight text-[#141414] mt-1">
+                Tambah atau Perbarui Entri Arsip
+              </h2>
+            </div>
+            <span class="text-[11px] text-neutral-400">Mode Pratinjau Antarmuka</span>
+          </div>
+
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">
+                  Kategori Bagian
+                </label>
+                <select class="w-full px-3.5 py-3 text-xs bg-white border border-neutral-300 text-[#141414] focus:outline-none focus:border-[#141414]">
+                  <option>Koleksi Karya Lukisan</option>
+                  <option>Linimasa Perjalanan</option>
+                  <option>Tentang Karya, Ingatan & Warisan</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">
+                  Tahun / Rentang Waktu
+                </label>
+                <input 
+                  type="text" 
+                  placeholder="Contoh: 1857 atau 1829 — 1851"
+                  class="w-full px-3.5 py-3 text-xs bg-white border border-neutral-300 text-[#141414] placeholder-neutral-400 focus:outline-none focus:border-[#141414]"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">
+                  Urutan Tampil
+                </label>
+                <input 
+                  type="number" 
+                  placeholder="01"
+                  class="w-full px-3.5 py-3 text-xs bg-white border border-neutral-300 text-[#141414] placeholder-neutral-400 focus:outline-none focus:border-[#141414]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">
+                Judul Karya / Peristiwa
+              </label>
+              <input 
+                type="text" 
+                placeholder="Masukkan judul lukisan atau subjudul linimasa..."
+                class="w-full px-3.5 py-3 text-sm bg-white border border-neutral-300 text-[#141414] placeholder-neutral-400 focus:outline-none focus:border-[#141414]"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">
+                Catatan Kuratorial / Deskripsi Singkat
+              </label>
+              <textarea 
+                rows="4" 
+                placeholder="Tuliskan konteks sejarah, media lukis, atau narasi singkat untuk ditampilkan di bawah karya..."
+                class="w-full px-3.5 py-3 text-xs leading-relaxed bg-white border border-neutral-300 text-[#141414] placeholder-neutral-400 focus:outline-none focus:border-[#141414]"
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">
+                Unggah Reproduksi Visual (Resolusi Tinggi)
+              </label>
+              <div class="border border-dashed border-neutral-300 bg-white p-8 text-center">
+                <p class="text-xs text-neutral-600">Seret berkas gambar ke area ini atau klik untuk memilih</p>
+                <p class="text-[10px] tracking-[0.15em] uppercase text-neutral-400 mt-1">
+                  JPG, PNG, WEBP — MAKSIMAL 10MB
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-end gap-3">
+              <button 
+                type="reset" 
+                class="w-full sm:w-auto px-6 py-3 border border-neutral-300 bg-white text-neutral-600 text-xs tracking-[0.15em] uppercase hover:border-[#141414] hover:text-[#141414] transition-colors"
+              >
+                Batal
+              </button>
+              <button 
+                type="button" 
+                class="w-full sm:w-auto px-8 py-3 bg-[#141414] text-white text-xs tracking-[0.15em] uppercase font-medium hover:bg-neutral-800 transition-colors"
+              >
+                Simpan ke Arsip
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
