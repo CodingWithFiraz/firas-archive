@@ -130,10 +130,10 @@ foreach ($exhibitions as &$item) {
 }
 unset($item);
 
-$portraitPath = 'assets/firas-portrait.jpg';
-if (!is_file(__DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $portraitPath))) {
-    $portraitPath = 'assets/thumbnails/curator-portrait.svg';
-}
+$portraitFile = __DIR__ . '/../assets/firas-portrait.jpg';
+$portraitPath = file_exists($portraitFile)
+    ? '/assets/firas-portrait.jpg'
+    : 'data:image/svg+xml;...';
 ?>
 <!DOCTYPE html>
 <html lang="en">
